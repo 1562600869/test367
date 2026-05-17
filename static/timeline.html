@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>记忆流 - 时间胶囊</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📜 记忆流</h1>
+            <p class="subtitle">时间轴上的所有记忆</p>
+        </header>
+
+        <nav class="nav">
+            <a href="index.html" class="nav-item">🏠 首页</a>
+            <a href="create.html" class="nav-item">✨ 创建胶囊</a>
+            <a href="timeline.html" class="nav-item active">📜 记忆流</a>
+            <a href="summary.html" class="nav-item">📝 年度总结</a>
+        </nav>
+
+        <main class="main">
+            <div class="timeline-filters">
+                <button class="btn btn-small active" onclick="filterTimeline('all')">全部</button>
+                <button class="btn btn-small" onclick="filterTimeline('opened')">已开启</button>
+                <button class="btn btn-small" onclick="filterTimeline('sealed')">未开启</button>
+            </div>
+            <div id="timeline" class="timeline">
+                <div class="loading">⏳ 加载中...</div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>💝 用心封存每一刻珍贵记忆</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+    <script>loadTimeline();</script>
+</body>
+</html>

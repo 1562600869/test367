@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>创建胶囊 - 时间胶囊</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>✨ 创建新胶囊</h1>
+            <p class="subtitle">将此刻的记忆封存，交给未来开启</p>
+        </header>
+
+        <nav class="nav">
+            <a href="index.html" class="nav-item">🏠 首页</a>
+            <a href="create.html" class="nav-item active">✨ 创建胶囊</a>
+            <a href="timeline.html" class="nav-item">📜 记忆流</a>
+            <a href="summary.html" class="nav-item">📝 年度总结</a>
+        </nav>
+
+        <main class="main">
+            <form id="createForm" class="form">
+                <div class="form-group">
+                    <label class="form-label">📌 胶囊标题 *</label>
+                    <input type="text" id="title" class="form-input" placeholder="给这个胶囊起个名字..." required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">📝 胶囊内容 (支持Markdown) *</label>
+                    <textarea id="content" class="form-textarea" rows="10" placeholder="写下你想封存的内容、回忆、想说的话..." required></textarea>
+                    <div class="markdown-preview">
+                        <button type="button" class="btn btn-small" onclick="togglePreview()">👁️ 预览Markdown</button>
+                        <div id="previewArea" class="preview-area hidden"></div>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">🖼️ 图片URL列表 (每行一个)</label>
+                    <textarea id="images" class="form-textarea" rows="4" placeholder="https://example.com/image1.jpg&#10;https://example.com/image2.jpg"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">🔐 开启方式 *</label>
+                    <select id="openMethod" class="form-input" onchange="onOpenMethodChange()">
+                        <option value="date">📅 日期自动开启</option>
+                        <option value="password">🔑 密码解锁</option>
+                        <option value="location">📍 位置解锁</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">⏰ 开启日期 *</label>
+                    <input type="datetime-local" id="openTime" class="form-input" required>
+                </div>
+
+                <div id="passwordGroup" class="form-group hidden">
+                    <label class="form-label">🔑 设置密码 *</label>
+                    <input type="password" id="password" class="form-input" placeholder="设置解锁密码">
+                </div>
+
+                <div id="locationGroup" class="form-group hidden">
+                    <label class="form-label">📍 解锁位置</label>
+                    <input type="text" id="location" class="form-input" placeholder="例如：北京故宫、母校校门...">
+                    <div style="margin-top: 10px;">
+                        <button type="button" class="btn btn-small" onclick="getCurrentLocation()">📍 获取当前位置作为解锁位置</button>
+                        <span id="locationStatus" style="margin-left: 10px; color: #666;"></span>
+                    </div>
+                    <input type="hidden" id="latitude">
+                    <input type="hidden" id="longitude">
+                    <div style="margin-top: 10px; padding: 10px; background: #fffbea; border-radius: 8px; font-size: 0.85rem; color: #8b6914;">
+                        ⚠️ <strong>安全提示：</strong>位置验证在前端进行，用户可以通过伪造GPS绕过限制，
+                        此功能仅作为软性记忆触发，不提供强安全保证。
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-checkbox">
+                        <input type="checkbox" id="isTimeHidden">
+                        <span>🔒 隐藏开启时间（在时间轴中显示"约N年后开启"而非具体日期）</span>
+                    </label>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-large">🚀 密封并保存</button>
+                    <button type="reset" class="btn btn-secondary">重置</button>
+                </div>
+            </form>
+        </main>
+
+        <footer class="footer">
+            <p>💝 用心封存每一刻珍贵记忆</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+    <script>
+        document.getElementById('openTime').value = getDefaultOpenTime();
+        document.getElementById('createForm').addEventListener('submit', handleCreateCapsule);
+    </script>
+</body>
+</html>

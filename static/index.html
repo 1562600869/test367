@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时间胶囊 - 个人记忆存档系统</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>⏳ 时间胶囊</h1>
+            <p class="subtitle">封存此刻，致未来的自己</p>
+        </header>
+
+        <nav class="nav">
+            <a href="index.html" class="nav-item active">🏠 首页</a>
+            <a href="create.html" class="nav-item">✨ 创建胶囊</a>
+            <a href="timeline.html" class="nav-item">📜 记忆流</a>
+            <a href="summary.html" class="nav-item">📝 年度总结</a>
+        </nav>
+
+        <main class="main">
+            <section class="stats-section">
+                <h2>📊 数据统计</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-number" id="totalCapsules">0</div>
+                        <div class="stat-label">胶囊总数</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="thisYearCapsules">0</div>
+                        <div class="stat-label">今年创建</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="openedCapsules">0</div>
+                        <div class="stat-label">已开启</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" id="futureCapsules">0</div>
+                        <div class="stat-label">未来将启</div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="future-preview">
+                <h2>🔮 未来预览</h2>
+                <div id="futureList" class="future-list">
+                    <p class="empty-text">暂无即将开启的胶囊</p>
+                </div>
+            </section>
+
+            <section class="quick-actions">
+                <h2>🚀 快速操作</h2>
+                <div class="action-buttons">
+                    <a href="create.html" class="btn btn-primary">+ 创建新胶囊</a>
+                    <a href="timeline.html" class="btn btn-secondary">查看记忆流</a>
+                    <a href="summary.html" class="btn btn-accent">写年度总结</a>
+                </div>
+            </section>
+
+            <section class="recent-capsules">
+                <h2>📦 最近的胶囊</h2>
+                <div id="recentCapsules" class="capsule-list">
+                    <p class="empty-text">还没有胶囊，去创建第一个吧！</p>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>💝 用心封存每一刻珍贵记忆</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+    <script>loadStats(); loadRecentCapsules();</script>
+</body>
+</html>

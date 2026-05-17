@@ -1,0 +1,15 @@
+{
+  "id": "1ae58da282d1f18580fb010d0609ccf3",
+  "title": "测试胶囊",
+  "encryptedData": "kxY1YgpuxOfn6toi4Ed64T0HUjDA4sshTImjYRxgtlkAt+Do/5CLo3RSZOWOfQapHPTY1C4rU27uNK11P2G4ddloOCBE/ykee2lI6alB0VvL9NjUNTZDuAODoGgCb41kDqLR6/i2g6WxoY1hb52QJZ/zlOA0cgP4XIxqpP7rarmFGiZlC27O+rz80DAny9M3h/XL",
+  "images": [],
+  "sealTime": 1779002773,
+  "openTime": 1779089173,
+  "openMethod": "date",
+  "passwordHash": "378b2d4e0a180285c1e96656a2dd5ad0fca440ca72b450d8c60dedc1e0c4799f",
+  "isSealed": true,
+  "isOpen": false,
+  "hmac": "sEB4q6NCy3ysHz3/pSmd4AvIq45kcA21rPEssJACWvs=",
+  "nonce": "zGtkockee8Cerhrl0gsAbw==",
+  "createdAt": 1779002773
+}

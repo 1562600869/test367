@@ -1,0 +1,15 @@
+{
+  "id": "cf0b53bc3f5a03c9daeafebbfdbd8300",
+  "title": "密码胶囊",
+  "encryptedData": "W+hcqfuqC4MX6O7kYLxPNZQwb0viSO1frD63pPr8X1W9LLVickTqBeB8MV0C5lBW6TEy0U6OPJgo9lQweEfgt10=",
+  "images": [],
+  "sealTime": 1779002805,
+  "openTime": 1779089205,
+  "openMethod": "password",
+  "passwordHash": "f447fdf61d4c5b998a3a3529bf56138d97f2a70145bc33d6b403147f4cc56ffa",
+  "isSealed": true,
+  "isOpen": false,
+  "hmac": "uixBXqxyKz3Qk7ivXymADj4fw4Gm7O4TlmqdYb8MUZs=",
+  "nonce": "jFlH4mQ/SMqbBlWLwUNRbg==",
+  "createdAt": 1779002805
+}

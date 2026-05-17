@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>年度总结 - 时间胶囊</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📝 年度总结</h1>
+            <p class="subtitle">回顾这一年，展望下一年</p>
+        </header>
+
+        <nav class="nav">
+            <a href="index.html" class="nav-item">🏠 首页</a>
+            <a href="create.html" class="nav-item">✨ 创建胶囊</a>
+            <a href="timeline.html" class="nav-item">📜 记忆流</a>
+            <a href="summary.html" class="nav-item active">📝 年度总结</a>
+        </nav>
+
+        <main class="main">
+            <div class="summary-tabs">
+                <button class="tab-btn active" onclick="switchTab('create')">✍️ 创建总结</button>
+                <button class="tab-btn" onclick="switchTab('list')">📋 历史总结</button>
+            </div>
+
+            <div id="createTab" class="tab-content">
+                <form id="summaryForm" class="form">
+                    <div class="form-group">
+                        <label class="form-label">📅 年份 *</label>
+                        <input type="number" id="year" class="form-input" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🌟 本年最大收获 *</label>
+                        <textarea id="harvest" class="form-textarea" rows="4" placeholder="这一年你最大的收获是什么？学到了什么？" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">⚔️ 最大挑战 *</label>
+                        <textarea id="challenge" class="form-textarea" rows="4" placeholder="这一年遇到的最大挑战是什么？如何克服的？" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">💔 最大遗憾 *</label>
+                        <textarea id="regret" class="form-textarea" rows="4" placeholder="这一年有什么遗憾？" required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">🎯 明年目标 *</label>
+                        <textarea id="goal" class="form-textarea" rows="4" placeholder="明年的目标和期望是什么？" required></textarea>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary btn-large">💾 保存总结</button>
+                        <button type="button" class="btn btn-secondary" onclick="generateSummaryDoc()">📄 生成格式化文档</button>
+                    </div>
+                </form>
+
+                <div id="generatedDoc" class="generated-doc hidden"></div>
+            </div>
+
+            <div id="listTab" class="tab-content hidden">
+                <div id="summaryList" class="summary-list">
+                    <div class="loading">⏳ 加载中...</div>
+                </div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>💝 用心封存每一刻珍贵记忆</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+    <script>
+        document.getElementById('year').value = new Date().getFullYear();
+        document.getElementById('summaryForm').addEventListener('submit', handleCreateSummary);
+    </script>
+</body>
+</html>

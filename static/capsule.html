@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>胶囊详情 - 时间胶囊</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>📦 胶囊详情</h1>
+            <p class="subtitle">查看封存的记忆</p>
+        </header>
+
+        <nav class="nav">
+            <a href="index.html" class="nav-item">🏠 首页</a>
+            <a href="create.html" class="nav-item">✨ 创建胶囊</a>
+            <a href="timeline.html" class="nav-item">📜 记忆流</a>
+            <a href="summary.html" class="nav-item">📝 年度总结</a>
+        </nav>
+
+        <main class="main">
+            <div id="capsuleContent" class="capsule-detail">
+                <div class="loading">⏳ 加载中...</div>
+            </div>
+        </main>
+
+        <footer class="footer">
+            <p>💝 用心封存每一刻珍贵记忆</p>
+        </footer>
+    </div>
+    <script src="app.js"></script>
+    <script>loadCapsuleDetail();</script>
+</body>
+</html>
